@@ -11,13 +11,13 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/boot/internal/paint"
-	"github.com/Hale-Linux/boot/internal/words"
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/ring"
-	"github.com/Hale-Linux/brand/sky"
-	"github.com/Hale-Linux/brand/typeset"
+	"github.com/HaleLinux/boot/internal/paint"
+	"github.com/HaleLinux/boot/internal/words"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/ring"
+	"github.com/HaleLinux/brand/sky"
+	"github.com/HaleLinux/brand/typeset"
 )
 
 //go:embed hale.script

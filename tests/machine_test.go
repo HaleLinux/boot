@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/brand"
 )
 
 // firmware is one kind of computer.

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Hale-Linux/boot/internal/words"
+	"github.com/HaleLinux/boot/internal/words"
 )
 
 var once = sync.OnceValues(Files)
@@ -160,7 +160,7 @@ func TestThemeIsSmall(t *testing.T) {
 // The colours, the ring and the sky come from vendor/, which can be older than the brand itself. Go looks at the
 // list of modules there and never at the files.
 func TestCopyOfTheBrandIsUpToDate(t *testing.T) {
-	const here, there = "../../vendor/github.com/Hale-Linux/brand", "../../../brand"
+	const here, there = "../../vendor/github.com/HaleLinux/brand", "../../../brand"
 	if _, err := os.Stat(there + "/go.mod"); err != nil {
 		t.Skip("the brand repository is not next to this one, so its copy was not compared")
 	}

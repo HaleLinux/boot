@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Hale-Linux/boot/internal/menu"
-	"github.com/Hale-Linux/boot/internal/splash"
+	"github.com/HaleLinux/boot/internal/menu"
+	"github.com/HaleLinux/boot/internal/splash"
 )
 
 func main() {

@@ -7,10 +7,10 @@ import (
 	"image/png"
 	"math"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/sky"
-	"github.com/Hale-Linux/brand/typeset"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/sky"
+	"github.com/HaleLinux/brand/typeset"
 )
 
 // Picture is transparent where nothing was painted.

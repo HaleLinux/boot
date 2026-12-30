@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/boot/internal/words"
+	"github.com/HaleLinux/boot/internal/words"
 )
 
 // configs returns everything we give GRUB to run.

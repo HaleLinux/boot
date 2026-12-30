@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Hale-Linux/boot/internal/words"
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/boot/internal/words"
+	"github.com/HaleLinux/brand"
 )
 
 var once = sync.OnceValues(Files)

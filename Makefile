@@ -27,7 +27,7 @@ starts: build
 
 # The fonts of the boot menu, kept in the repository. MONO is JetBrains Mono.
 fonts:
-	$(MKFONT) -s 18 -r 0x20-0x17f,0x2010-0x2026 -o internal/menu/fonts/text.pf2 vendor/github.com/Hale-Linux/brand/typeset/fonts/Inter-Medium.ttf
+	$(MKFONT) -s 18 -r 0x20-0x17f,0x2010-0x2026 -o internal/menu/fonts/text.pf2 vendor/github.com/HaleLinux/brand/typeset/fonts/Inter-Medium.ttf
 	$(MKFONT) -s 16 -r 0x20-0x17f,0x2010-0x2026,0x2190-0x2193,0x2500-0x25ff -o internal/menu/fonts/mono.pf2 $(MONO)
 
 install:
