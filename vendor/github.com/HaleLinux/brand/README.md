@@ -20,18 +20,24 @@ else here is made from it by one Go program, `hale-brand`.
 | `icons/hicolor/…/hale.*`, `pixmaps/`         | the logo under the names desktops look for (`LOGO=hale`)    |
 | `icons/Hale`, `icons/Hale-dark`              | icon themes for day and night, on top of Breeze             |
 | `icons/Hale-line`, `icons/Hale-line-dark`    | the same with lines for the programs of others as well      |
+| `icons/Hale-{tan,ada,pano}`, each with `-dark` | coloured icons for the desktops Tan, Ada and Pano, day and night |
 | `sounds/Hale`                                | sound theme                                                 |
 | `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
 | `wallpapers/Hale{Eclipse,Sea,Ridges,Trails,Frost}` | five more pictures to choose from, each by night and by day |
-| `fonts/schibsted-grotesk`                    | the font of the headings                                    |
+| `wallpapers/Hale{Tan,Ada,Pano}`              | the pictures of the desktops Tan, Ada and Pano              |
+| `fonts/schibsted-grotesk`                    | the font of the headings, and of everything in Tan          |
+| `fonts/figtree`                              | the font of the desktop Pano                                |
 
 Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all its states),
 `brand/draw` (paths to pixels), `brand/typeset` (text to paths) and `brand/sky`.
 
 ## The five rules
 
-1. **One line.** A horizontal line, the horizon, carries what is active. The ring rests on it.
-   The command field, the running apps, an open sheet and the main action of a page stand on it.
+1. **One line.** What has the whole screen for itself (installer, login, lock screen, the question for
+   the password) has a horizontal line, the horizon. The ring rests on it, the main action of the page
+   stands on it, and sheets rise from it. On the desktop the strip is that line: everything on it has
+   its middle at one height, and a short mark below an app says that it is open. There a sheet lies
+   free, 8 px from the strip and from the edges of the screen.
 2. **Weight speaks.** Thin is at rest, heavy has the focus or is working, a gap waits for you,
    a break has failed. This holds for the ring and for every line.
 3. **Ring and word together.** The ring never appears as a state without its word:
@@ -43,26 +49,53 @@ Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all
    | `waiting` | open: one clean 60° gap, facing up and right (−40°)     | Onayını bekliyor | Waiting for you  |
    | `failed`  | cut at −18°, the halves slipped past each other         | Olmadı           | Didn't work      |
 
-4. **Coloured text can be clicked, boxed text is a key on the keyboard.** A box is never a button.
-   The one main action of a page is a filled block (`action` / `onAction`) standing on the line.
-5. **One radius: 5.** Rings are circles, everything else has that corner. No pills, no cards inside
-   cards, no shadow except under windows and sheets, no gradient except in the sky.
+4. **What can be pressed says so.** Among words it is coloured text. A button has a ground: a faint one
+   on the desktop, a thin frame in windows. The one main action of a page is a filled block (`action` /
+   `onAction`), round on all sides, or standing on the horizon where there is one. A box with a heavy
+   lower edge is a key on the keyboard, never a button.
+5. **The larger, the rounder.** Rings are circles. A key, a tick box and a small picture have the corner
+   `radius`, 5. What can be pressed has 8 in windows and 10 on the desktop, a sheet of the desktop 14.
+   These follow when a person's design changes `radius`; with 0 nothing has round corners. What stands
+   on the horizon is round at the top only. No cards inside cards, no shadow except under windows and
+   sheets, no gradient except in the sky, in light along a line, and behind the words of a strip one can
+   see through.
 
 ## Night and day
 
 There is one layout and two moods. Night is the default: a dark sky, an ivory ring lit unevenly by
-thin cloud, like an eclipse. Day is a pale morning sky with a bronze ring. The desktop changes with
-the time of day; a user can fix either one. Text must reach 4.5:1 and rings 3:1 against what is
-behind them, in both.
+thin cloud, like an eclipse. Day is a pale morning sky with a bronze ring. It stays night until a
+person chooses day, or to have it change with the time of day: in the installer, or later in Hale
+Center. Text must reach 4.5:1 and rings 3:1 against what is behind them, in both.
 
 `approval` is a third palette used by exactly one screen: the one outside the desktop where a person
 approves what the assistant asked for. It is solid bronze so it can never be mistaken for a window.
+
+## The pictures of the three desktops
+
+`HaleTan` is dusk and dawn over the sea, `HaleAda` flowing ribbons, `HalePano` a lake between mountains
+under a moon or a sun. `HaleTan` has the glow of a ring but no ring: the desktop draws its own into it.
+In a picture of the width W and the height H the ring has
+
+    centre  x = W / 2,  y = 0.41778 H        (376 of 900)
+    radius  r = min(0.27778 H, 0.36 W)       (250 of 900; the second counts on upright screens)
+
+`r` is the middle of the line; the horizon lies 1.144 r below the centre. In Go this is `sky.TanRing`.
+Plasma takes the picture whose shape is nearest to the screen, scales it until the screen is full and
+cuts off what is too much on both sides. The packages have 16:9, 16:10, 3:2, 21:9 and 9:16. On screens
+of these shapes, and on narrower ones like 4:3 (they get 3:2 and lose only at the left and right), the
+formula holds with the size of the screen as W and H.
 
 ## Type
 
 Headings: Schibsted Grotesk 600 (500 above 60 px), sentence case, slightly tight. Text: Inter
 400/500/600 with tabular figures. Code, paths and the terminal: JetBrains Mono. Sizes come from
 `type`; there are no others. No capitals-only labels.
+
+The desktops Tan and Pano have one font for everything: Schibsted Grotesk and Figtree. The files of
+Figtree 2.001 (400, 500, 600, 700; SIL OFL 1.1, `fonts/OFL-Figtree.txt`) are unchanged from `fonts/ttf` of
+https://github.com/erikdkennedy/figtree at commit `032dfa7fe219ef3a02890d6d3add84eacc9aebfe`; their
+checksums are in `fonts/fonts_test.go`. It has every Turkish letter but not the lira sign ₺, which then
+comes from another font.
 
 ## Words
 
@@ -87,6 +120,24 @@ file of that name from Breeze before it tries `edit-copy` in `Hale`. KDE also tr
 before it asks the next one, so `preferences-system` would answer for `preferences-system-time`; the
 tests see to it that neither pair hides an icon this way and that each program has an icon somewhere.
 
+### Coloured icons
+
+`Hale-tan`, `Hale-ada` and `Hale-pano` are `Hale` with coloured icons for the programs of the system, for
+Hale's own, and for folders; each has a twin for the night with `-dark` at the end. Tan has quiet discs
+of plum or peach with one stroke in the accent, and three discs that are all accent: files, Hale Center
+and Memo. Ada has soft tiles with a gradient, Pano flat ones.
+
+* `tiles.txt` lists the programs and their colours, `glyphs.txt` the drawings on them. Every name is also in
+  `names.txt`. A program of somebody else never gets a tile; the tests know the difference.
+* At 16 pixels a program shows its lines: a tile would only be a spot there. The printer does so up to 22,
+  because it also stands among the signs of the strip. Names that end in `-symbolic` are lines in every size. Folders keep their colour in all sizes.
+* What has no colour is a link into `Hale`, `Hale-dark`, `Hale-line` or `Hale-line-dark`, whole directories
+  where possible, and the dark twins of Ada and Pano link to their day. So the ten themes belong together
+  in one directory; none can be copied away alone.
+* `hale-start` is the mark in one colour, for a button that opens the menu. All ten themes have it.
+
+`sheets/icons-Hale-{tan,ada,pano}*.png` show them at 96, 64, 48, 32, 22 and 16 pixels.
+
 ## Sounds
 
 One small bell, struck softly: once for news, twice and left open for a question, twice and coming
@@ -95,9 +146,11 @@ levels are matched: 7 dB below KDE's own sounds, the volume step far below that.
 
 ## Motion
 
-Things move only to show a change: a sheet rises from the line (220 ms), the ring closes while a key
-is held (2 s), the heavy part travels while work is going on (3.6 s per turn). Nothing moves at rest,
-and nothing moves when the system asks for reduced motion.
+Things move only to show a change: a sheet rises from the horizon or comes a little way out of the
+strip (220 ms), the ring closes while a key is held (2 s), the heavy part travels while work is going on
+(3.6 s per turn; the great ring of the desktop takes eight times as long), and a light runs along the
+lower edge of the field meanwhile. Nothing moves at rest, and nothing moves when the system asks for
+reduced motion.
 
 ## Licence
 
